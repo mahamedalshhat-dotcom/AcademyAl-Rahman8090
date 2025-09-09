@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="أكاديمية الرحمن لتعليم القرآن الكريم - نوفر باقات تعليمية متنوعة لجميع الأعمار">
+    <meta name="keywords" content="القرآن, التعليم, التحفيظ, التجويد, أكاديمية الرحمن">
+    <title>أكاديمية الرحمن لتعليم القرآن الكريم</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* جميع أنماط CSS الأصلية هنا */
+        :root {
+            --primary-color: #166534;
+            --secondary-color: #22c55e;
+            --dark-green: #14532d;
+            --light-bg: #f0fdf4;
+            --text-color: #333;
+            --white: #fff;
+            --gulf-color: #1e40af;
+            --gulf-secondary: #3b82f6;
+            --error-color: #dc2626;
+            --success-color: #16a34a;
+            --warning-color: #d97706;
+            --info-color: #2563eb;
+            --admin-color: #9333ea;
+            --premium-color: #e67700;
+            --premium-secondary: #ffd43b;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: "Cairo", Tahoma, sans-serif;
+            background: linear-gradient(180deg, var(--light-bg), #e6f9f0);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* الترويسة */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .logo {
+            width: 5rem;
+            height: 5rem;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            animation: fadeDown 1.2s ease-in-out;
+        }
+        
+        header p {
+            margin: 0.5rem 0 0;
+            font-size: 1.125rem;
+            opacity: 0.9;
+        }
+
+        /* شريط التنقل */
+        nav {
+            background: var(--dark-green);
+            text-align: center;
+            padding: 0.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        nav button {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-weight: bold;
+            margin: 0 0.75rem;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 0.3125rem;
+        }
+        
+        nav button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--secondary-color);
+        }
+        
+        nav button i {
+            margin-left: 0.3125rem;
+        }
+
+        /* الأقسام الرئيسية */
+        main {
+            flex: 1;
+        }
+        
+        section {
+            display: none;
+            padding: 2.5rem 1.25rem;
+            max-width: 75rem;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(1.875rem);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            width: 100%;
+        }
+        
+        section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeUp 0.9s ease;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.75rem;
+            margin-bottom: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        h2::after {
+            content: "";
+            display: block;
+            width: 5rem;
+            height: 0.25rem;
+            background: var(--secondary-color);
+            margin: 1rem auto;
+            border-radius: 0.125rem;
+        }
+
+        /* أنماط المصادقة */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+        }
+        
+        .auth-form {
+            background: var(--white);
+            padding: 1.875rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 37.5rem;
+            margin: 0 auto;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 0.125rem solid #eee;
+        }
+        
+        .auth-tab {
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #777;
+            transition: all 0.3s;
+            border-bottom: 0.1875rem solid transparent;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary-color);
+            border-bottom: 0.1875rem solid var(--primary-color);
+        }
+        
+        .form-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+        
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 0.9375rem;
+            border: 0.0625rem solid #ddd;
+            border-radius: 0.5rem;
+            font-family: "Cairo", sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.125rem rgba(34, 197, 94, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 0.9375rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.25rem;
+            padding-top: 0.9375rem;
+            border-top: 0.0625rem solid #eee;
+        }
+        
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* رسالة الترحيب */
+        .welcome-message {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 43.75rem;
+            margin: 0 auto;
+        }
+        
+        .welcome-message i {
+            font-size: 4.375rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.25rem;
+        }
+        
+        .welcome-message h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .welcome-message p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .user-info {
+            background: #f0fdf4;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin: 1.5rem 0;
+            text-align: right;
+        }
+        
+        .user-info h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr));
+            gap: 0.9375rem;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.625rem 0;
+            border-bottom: 0.0625rem dashed #ddd;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+        
+        .info-value {
+            color: var(--primary-color);
+        }
+
+        /* البطاقات */
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+            gap: 1.875rem;
+        }
+        
+        .card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            animation: fadeInScale 1s ease forwards;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0.3125rem;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+        }
+        
+        .card.gulf::before {
+            background: linear-gradient(90deg, var(--gulf-secondary), var(--gulf-color));
+        }
+        
+        .card.premium::before {
+            background: linear-gradient(90deg, var(--premium-secondary), var(--premium-color));
+        }
+        
+        .card:hover {
+            transform: translateY(-0.5rem) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.25rem;
+            font-size: 1.375rem;
+        }
+        
+        .card.gulf h3 {
+            color: var(--gulf-color);
+        }
+        
+        .card.premium h3 {
+            color: var(--premium-color);
+        }
+        
+        .card ul {
+            list-style: none;
+            padding: 0;
+            text-align: right;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .card li {
+            margin-bottom: 0.75rem;
+            padding: 0.5rem 0;
+            border-bottom: 0.0625rem dashed #eee;
+        }
+        
+        .card li:last-child {
+            border-bottom: none;
+        }
+        
+        /* خيارات الحصص */
+        .sessions-options {
+            display: flex;
+            justify-content: center;
+            gap: 0.625rem;
+            margin: 1rem 0;
+        }
+        
+        .session-option {
+            padding: 0.5rem 0.75rem;
+            border: 0.0625rem solid #ddd;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .session-option:hover {
+            background: #f0fdf4;
+            border-color: var(--secondary-color);
+        }
+        
+        .session-option.selected {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        /* الأزرار */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-family: "Cairo", sans-serif;
+            text-align: center;
+        }
+        
+        .btn.gulf {
+            background: linear-gradient(135deg, var(--gulf-secondary), var(--gulf-color));
+        }
+        
+        .btn.premium {
+            background: linear-gradient(135deg, var(--premium-secondary), var(--premium-color));
+        }
+        
+        .btn.admin {
+            background: linear-gradient(135deg, var(--admin-color), #a855f7);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-green));
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transform: translateY(-0.125rem);
+        }
+        
+        .btn.gulf:hover {
+            background: linear-gradient(135deg, var(--gulf-color), #1e3a8a);
+        }
+        
+        .btn.premium:hover {
+            background: linear-gradient(135deg, var(--premium-color), #d97706);
+        }
+        
+        .btn.admin:hover {
+            background: linear-gradient(135deg, #7e22ce, #9333ea);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 0.9375rem;
+            font-size: 1.125rem;
+            margin-top: 0.625rem;
+        }
+
+        /* قسم دول الخليج */
+        .gulf-section {
+            background: linear-gradient(to bottom, #e0f2fe, #dbeafe);
+            padding: 2.5rem 1.5rem;
+            border-radius: 1rem;
+            margin: 2.5rem 0;
+            border: 0.125rem solid var(--gulf-secondary);
+        }
+        
+        .gulf-header {
+            text-align: center;
+            margin-bottom: 1.875rem;
+        }
+        
+        .gulf-header h3 {
+            color: var(--gulf-color);
+            font-size: 1.625rem;
+            margin-bottom: 0.625rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gulf-header h3 i {
+            margin-left: 0.625rem;
+            font-size: 1.5rem;
+        }
+        
+        .gulf-header p {
+            color: #374151;
+            font-size: 1.125rem;
+            max-width: 50rem;
+            margin: 0 auto;
+        }
+        
+        .currency-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.9375rem;
+            margin: 1.5rem 0;
+        }
+        
+        .currency-btn {
+            background: var(--white);
+            border: 0.125rem solid #d1d5db;
+            padding: 0.625rem 1.25rem;
+            border-radius: 1.875rem;
+            cursor: pointer;
+            font-family: "Cairo", sans-serif;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .currency-btn i {
+            margin-left: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .currency-btn.active {
+            background: var(--gulf-secondary);
+            color: white;
+            border-color: var(--gulf-secondary);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .currency-btn:hover {
+            transform: translateY(-0.125rem);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .gulf-programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+            gap: 1.875rem;
+        }
+
+        /* قسم الباقات المميزة */
+        .premium-section {
+            background: linear-gradient(to bottom, #fff9db, #fff3bf);
+            padding: 2.5rem 1.5rem;
+            border-radius: 1rem;
+            margin: 2.5rem 0;
+            border: 0.125rem solid var(--premium-secondary);
+        }
+        
+        .premium-category {
+            margin-bottom: 2.5rem;
+        }
+        
+        .premium-category h4 {
+            color: var(--premium-color);
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .premium-category h4 i {
+            margin-left: 0.625rem;
+            font-size: 1.5rem;
+        }
+        
+        .premium-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+            gap: 1.875rem;
+        }
+        
+        .card.premium {
+            border: 0.125rem solid var(--premium-secondary);
+        }
+
+        /* طرق الدفع */
+        .payment-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .pay-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.875rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .pay-card {
+            background: var(--white);
+            border-radius: 0.875rem;
+            padding: 1.25rem;
+            width: 11.25rem;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            animation: fadeInScale 1s ease forwards;
+            cursor: pointer;
+        }
+        
+        .pay-card:hover, .pay-card.selected {
+            transform: scale(1.08);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            border: 0.125rem solid var(--secondary-color);
+        }
+        
+        .pay-card img {
+            max-width: 6.25rem;
+            margin-bottom: 0.9375rem;
+            height: 3.75rem;
+            object-fit: contain;
+        }
+        
+        .pay-card p {
+            margin: 0;
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+        
+        /* تفاصيل الدفع */
+        .payment-details {
+            background: var(--white);
+            padding: 1.875rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 37.5rem;
+            width: 100%;
+            margin: 0 auto;
+            display: none;
+        }
+        
+        .payment-details.active {
+            display: block;
+            animation: fadeInScale 0.5s ease;
+        }
+        
+        .payment-info {
+            background: #f9f9f9;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-right: 0.25rem solid var(--secondary-color);
+        }
+        
+        .payment-info h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            text-align: right;
+        }
+        
+        .account-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0fdf4;
+            padding: 0.9375rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.9375rem;
+        }
+        
+        .account-details .label {
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+        
+        .account-details .value {
+            font-size: 1.125rem;
+            color: var(--primary-color);
+        }
+        
+        .copy-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-family: "Cairo", sans-serif;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary-color);
+        }
+        
+        .instructions {
+            background: #fff8e1;
+            padding: 0.9375rem;
+            border-radius: 0.5rem;
+            margin: 1.25rem 0;
+            border-right: 0.25rem solid #ffd54f;
+        }
+        
+        .instructions h4 {
+            margin-top: 0;
+            color: #e65100;
+        }
+        
+        .instructions ol {
+            padding-right: 1.25rem;
+            margin-bottom: 0;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* شبكات التحويل */
+        .transfer-networks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9375rem;
+            margin: 1.25rem 0;
+            justify-content: center;
+        }
+        
+        .network-badge {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            padding: 0.5rem 0.9375rem;
+            border-radius: 1.25rem;
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+        
+        .network-badge i {
+            margin-left: 0.5rem;
+            font-size: 1.125rem;
+        }
+        
+        .network-badge.instapay {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .network-badge.vodafone {
+            background: #e1f5fe;
+            color: #e60000;
+        }
+        
+        .network-badge.orange {
+            background: #fff3e0;
+            color: #ff6600;
+        }
+        
+        .network-badge.etisalat {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+        
+        /* رسالة النجاح */
+        .success-message {
+            text-align: center;
+            padding: 1.875rem;
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 37.5rem;
+            width: 100%;
+            margin: 1.875rem auto;
+            display: none;
+        }
+        
+        .success-message.active {
+            display: block;
+            animation: fadeInScale 0.5s ease;
+        }
+        
+        .success-message i {
+            font-size: 3.75rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.25rem;
+        }
+        
+        .success-message h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.9375rem;
+        }
+
+        /* تفاصيل الاشتراك */
+        .subscription-details {
+            background: var(--white);
+            padding: 1.875rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 50rem;
+            width: 100%;
+            margin: 1.875rem auto;
+            display: none;
+        }
+        
+        .subscription-details.active {
+            display: block;
+            animation: fadeInScale 0.5s ease;
+        }
+        
+        .subscription-header {
+            text-align: center;
+            margin-bottom: 1.875rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 0.125rem solid #eee;
+        }
+        
+        .subscription-header i {
+            font-size: 3.75rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.9375rem;
+        }
+        
+        .subscription-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.875rem;
+        }
+        
+        .info-card {
+            background: #f9f9f9;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            border-right: 0.25rem solid var(--secondary-color);
+        }
+        
+        .info-card h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 0.9375rem;
+        }
+        
+        .classes-schedule {
+            margin-top: 1.875rem;
+        }
+        
+        .classes-schedule h4 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1.25rem;
+        }
+        
+        .class-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0fdf4;
+            padding: 0.9375rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.625rem;
+        }
+        
+        .class-date {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .class-status {
+            padding: 0.3125rem 0.625rem;
+            border-radius: 1.25rem;
+            font-size: 0.875rem;
+        }
+        
+        .status-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-upcoming {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .status-pending {
+            background: #fff8e1;
+            color: #f57c00;
+        }
+        
+        .status-error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.9375rem;
+            margin-top: 1.875rem;
+        }
+
+        /* لوحة تحكم الإدمن */
+        .admin-panel {
+            background: #faf5ff;
+            padding: 1.875rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 50rem;
+            width: 100%;
+            margin: 1.875rem auto;
+            border: 0.125rem solid var(--admin-color);
+        }
+        
+        .admin-panel h3 {
+            color: var(--admin-color);
+            text-align: center;
+            margin-bottom: 1.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-panel h3 i {
+            margin-left: 0.625rem;
+        }
+        
+        .admin-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.875rem;
+        }
+        
+        .admin-card {
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            border-right: 0.25rem solid var(--admin-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .admin-card h4 {
+            color: var(--admin-color);
+            margin-top: 0;
+            margin-bottom: 0.9375rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .admin-card h4 i {
+            margin-left: 0.5rem;
+        }
+        
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+        
+        .admin-form input, .admin-form select {
+            padding: 0.625rem;
+            border: 0.0625rem solid #ddd;
+            border-radius: 0.5rem;
+            font-family: "Cairo", sans-serif;
+        }
+        
+        /* تسجيل دخول الإدمن */
+        .admin-login {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 37.5rem;
+            width: 100%;
+            margin: 2.5rem auto;
+            text-align: center;
+            border: 0.125rem solid var(--admin-color);
+        }
+        
+        .admin-login i {
+            font-size: 3.75rem;
+            color: var(--admin-color);
+            margin-bottom: 1.25rem;
+        }
+        
+        .admin-login h3 {
+            color: var(--admin-color);
+            margin-bottom: 1.875rem;
+        }
+        
+        /* النبذة */
+        .about {
+            line-height: 1.9;
+            font-size: 1.125rem;
+            text-align: justify;
+            background: var(--white);
+            padding: 1.875rem;
+            border-radius: 0.875rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            animation: fadeInScale 1s ease forwards;
+        }
+        
+        .about p {
+            margin-bottom: 1.25rem;
+        }
+        
+        .about strong {
+            color: var(--primary-color);
+        }
+
+        /* التواصل */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        
+        .contact-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .contact-card i {
+            font-size: 1.875rem;
+            color: var(--primary-color);
+            margin-bottom: 0.9375rem;
+        }
+        
+        .contact-card h3 {
+            color: var(--dark-green);
+            margin: 0.625rem 0;
+        }
+        
+        .contact-card p {
+            margin: 0.3125rem 0;
+        }
+
+        /* التذييل */
+        footer {
+            background: var(--dark-green);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+            font-size: 1rem;
+        }
+        
+        .social-icons {
+            margin-bottom: 0.9375rem;
+        }
+        
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.25rem;
+            margin: 0 0.625rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* الرسائل والتنبيهات */
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 10000;
+            max-width: 25rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .alert i {
+            margin-left: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .alert-success {
+            background-color: #f0fdf4;
+            color: var(--success-color);
+            border: 1px solid #bbf7d0;
+        }
+        
+        .alert-error {
+            background-color: #fef2f2;
+            color: var(--error-color);
+            border: 1px solid #fecaca;
+        }
+        
+        .alert-warning {
+            background-color: #fffbeb;
+            color: var(--warning-color);
+            border: 1px solid #fed7aa;
+        }
+        
+        .alert-info {
+            background-color: #eff6ff;
+            color: var(--info-color);
+            border: 1px solid #bfdbfe;
+        }
+
+        /* أنيميشن */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-2.5rem); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(2.5rem); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* التحميل */
+        .loading {
+            display: inline-block;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 0.1875rem solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* إضافة أنماط جديدة لإدارة الطلبات */
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.875rem;
+        }
+        
+        .request-card {
+            background: var(--white);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-right: 0.25rem solid var(--info-color);
+            position: relative;
+        }
+        
+        .request-card.pending {
+            border-right-color: var(--warning-color);
+        }
+        
+        .request-card.approved {
+            border-right-color: var(--success-color);
+        }
+        
+        .request-card.rejected {
+            border-right-color: var(--error-color);
+        }
+        
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.9375rem;
+            padding-bottom: 0.625rem;
+            border-bottom: 0.0625rem solid #eee;
+        }
+        
+        .request-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.125rem;
+        }
+        
+        .request-status {
+            padding: 0.3125rem 0.625rem;
+            border-radius: 1.25rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: #fff8e1;
+            color: var(--warning-color);
+        }
+        
+        .status-approved {
+            background: #e8f5e9;
+            color: var(--success-color);
+        }
+        
+        .status-rejected {
+            background: #ffebee;
+            color: var(--error-color);
+        }
+        
+        .request-details {
+            margin-bottom: 0.9375rem;
+        }
+        
+        .request-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3125rem;
+            font-size: 0.875rem;
+        }
+        
+        .request-actions {
+            display: flex;
+            gap: 0.625rem;
+            justify-content: flex-end;
+        }
+        
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.875rem;
+        }
+        
+        .btn-approve {
+            background: linear-gradient(135deg, var(--success-color), #15803d);
+        }
+        
+        .btn-reject {
+            background: linear-gradient(135deg, var(--error-color), #b91c1c);
+        }
+        
+        .filters {
+            display: flex;
+            gap: 0.625rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 0.0625rem solid #ddd;
+            border-radius: 1.25rem;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        .no-requests {
+            text-align: center;
+            padding: 1.875rem;
+            background: var(--white);
+            border-radius: 0.75rem;
+            color: #666;
+        }
+
+        /* صفحة الطالب */
+        .student-dashboard {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .progress-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .progress-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            border-right: 0.25rem solid var(--secondary-color);
+        }
+        
+        .progress-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .progress-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 1rem 0;
+        }
+        
+        .progress-bar {
+            height: 1rem;
+            background: #e9ecef;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            border-radius: 0.5rem;
+            transition: width 0.5s ease;
+        }
+        
+        .classes-container {
+            margin-top: 2rem;
+        }
+        
+        .class-card {
+            background: #f9f9f9;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-right: 0.25rem solid var(--info-color);
+            transition: all 0.3s;
+        }
+        
+        .class-card.completed {
+            border-right-color: var(--success-color);
+        }
+        
+        .class-card.upcoming {
+            border-right-color: var(--info-color);
+        }
+        
+        .class-card.pending {
+            border-right-color: var(--warning-color);
+        }
+        
+        .class-card.cancelled {
+            border-right-color: var(--error-color);
+        }
+        
+        .class-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .class-title {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .class-status {
+            padding: 0.375rem 0.75rem;
+            border-radius: 1.25rem;
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+        
+        .class-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .class-detail {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 0.25rem;
+        }
+        
+        .detail-value {
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+        
+        .class-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* responsive design */
+        @media (max-width: 1200px) {
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .programs, .gulf-programs, .premium-cards {
+                grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .gulf-section, .premium-section {
+                padding: 2rem 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.625rem;
+            }
+            
+            nav button {
+                margin: 0 0.5rem;
+                font-size: 0.875rem;
+                padding: 0.375rem 0.625rem;
+            }
+            
+            .programs, .gulf-programs, .premium-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .pay-options {
+                gap: 0.9375rem;
+            }
+            
+            .pay-card {
+                width: 8.75rem;
+            }
+            
+            .account-details {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.625rem;
+            }
+            
+            .transfer-networks {
+                justify-content: center;
+            }
+            
+            .subscription-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .currency-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .currency-btn {
+                width: 12.5rem;
+                justify-content: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .auth-tabs {
+                flex-direction: column;
+            }
+            
+            .auth-tab {
+                text-align: center;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 1.5rem 0.9375rem;
+            }
+            
+            .auth-form {
+                padding: 1.25rem;
+            }
+            
+            .welcome-message {
+                padding: 1.5rem;
+            }
+            
+            .sessions-options {
+                flex-direction: column;
+            }
+            
+            .admin-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-login {
+                padding: 1.5rem;
+            }
+            
+            .progress-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .class-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .class-details {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            header {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            nav {
+                padding: 0.5rem;
+            }
+            
+            nav button {
+                margin: 0 0.25rem;
+                padding: 0.375rem 0.5rem;
+                font-size: 0.75rem;
+            }
+            
+            nav button i {
+                margin-left: 0.25rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .card {
+                padding: 1.25rem;
+            }
+            
+            .payment-details, .admin-panel, .admin-login {
+                padding: 1.25rem;
+            }
+            
+            .success-message {
+                padding: 1.5rem;
+            }
+            
+            .subscription-details {
+                padding: 1.5rem;
+            }
+            
+            .student-dashboard {
+                padding: 1.25rem;
+            }
+        }
+
+.class-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    justify-content: flex-end;
+}
+
+.class-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f0fdf4;
+    padding: 0.9375rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.625rem;
+    flex-wrap: wrap;
+}
+
+.class-date {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 250px;
+}
+
+.class-status {
+    padding: 0.3125rem 0.625rem;
+    border-radius: 1.25rem;
+    font-size: 0.875rem;
+    margin: 0 0.5rem;
+}
+
+.status-completed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-upcoming {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.status-pending {
+    background: #fff8e1;
+    color: #f57c00;
+}
+
+.status-error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.status-cancelled {
+    background: #f5f5f5;
+    color: #9e9e9e;
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-quran"></i>
+            </div>
+            <div>
+                <h1>أكاديمية الرحمن لتعليم القرآن الكريم</h1>
+                <p>نور القرآن يهدي قلوبنا</p>
+            </div>
+        </div>
+    </header>
+
+   <nav>
+    <button onclick="showSection('auth')" id="authBtn"><i class="fas fa-user"></i> تسجيل الدخول</button>
+    <button onclick="showSection('packages')"><i class="fas fa-book"></i> الباقات</button>
+    <button onclick="showSection('payment')"><i class="fas fa-credit-card"></i> الدفع</button>
+    <button onclick="showSection('subscription')"><i class="fas fa-calendar-check"></i> اشتراكي</button>
+    <button onclick="showSection('student')" id="studentBtn" style="display:none;"><i class="fas fa-user-graduate"></i> حسابي</button>
+    <button onclick="showSection('about')"><i class="fas fa-info-circle"></i> عن الأكاديمية</button>
+    <button onclick="showSection('contact')"><i class="fas fa-envelope"></i> التواصل</button>
+    <button onclick="showSection('adminLogin')" class="btn admin"><i class="fas fa-cog"></i> لوحة التحكم</button>
+</nav>
+    <main>
+        <!-- قسم المصادقة -->
+        <section id="auth" class="active">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <div class="auth-tabs">
+                        <div class="auth-tab active" id="loginTab" onclick="showAuthForm('login')">تسجيل الدخول</div>
+                        <div class="auth-tab" id="registerTab" onclick="showAuthForm('register')">تسجيل جديد</div>
+                    </div>
+                    
+                    <!-- نموذج تسجيل الدخول -->
+                    <div id="loginForm" class="auth-form-content">
+                        <h3 class="form-title">تسجيل الدخول إلى حسابك</h3>
+                        <form onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label for="loginEmail">البريد الإلكتروني</label>
+                                <input type="email" id="loginEmail" required placeholder="أدخل بريدك الإلكتروني">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="loginPassword">كلمة المرور</label>
+                                <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور">
+                            </div>
+                            
+                            <button type="submit" class="btn submit-btn">تسجيل الدخول</button>
+                            
+                            <div class="form-footer">
+                                <a href="#" onclick="showAuthForm('register')">ليس لديك حساب؟ سجل الآن</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- نموذج التسجيل -->
+                    <div id="registerForm" class="auth-form-content" style="display: none;">
+                        <h3 class="form-title">إنشاء حساب جديد</h3>
+                        <form onsubmit="handleRegister(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">الاسم الأول</label>
+                                    <input type="text" id="firstName" required placeholder="الاسم الأول">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="lastName">اسم العائلة</label>
+                                    <input type="text" id="lastName" required placeholder="اسم العائلة">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني</label>
+                                <input type="email" id="email" required placeholder="أدخل بريدك الإلكتروني">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone" required placeholder="أدخل رقم هاتفك">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">كلمة المرور</label>
+                                <input type="password" id="password" required placeholder="اختر كلمة مرور قوية">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmPassword">تأكيد كلمة المرور</label>
+                                <input type="password" id="confirmPassword" required placeholder="أعد إدخال كلمة المرور">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="country">الدولة</label>
+                                <select id="country" required>
+                                    <option value="">اختر الدولة</option>
+                                    <option value="Egypt">مصر</option>
+                                    <option value="KSA">السعودية</option>
+                                    <option value="UAE">الإمارات</option>
+                                    <option value="Kuwait">الكويت</option>
+                                    <option value="Qatar">قطر</option>
+                                    <option value="Bahrain">البحرين</option>
+                                    <option value="Oman">عمان</option>
+                                    <option value="Other">دولة أخرى</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="age">العمر</label>
+                                <input type="number" id="age" min="5" max="80" required placeholder="أدخل عمرك">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender">الجنس</label>
+                                <select id="gender" required>
+                                    <option value="">اختر الجنس</option>
+                                    <option value="male">ذكر</option>
+                                    <option value="female">أنثى</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="currentLevel">المستوى الحالي في القرآن</label>
+                                <select id="currentLevel" required>
+                                    <option value="">اختر مستواك</option>
+                                    <option value="beginner">مبتدئ (لا أعرف القراءة)</option>
+                                    <option value="canRead">أعرف القراءة ولكن بدون تجويد</option>
+                                    <option value="intermediate">متوسط (أعرف بعض أحكام التجويد)</option>
+                                    <option value="advanced">متقدم (أحفظ بعض الأجزاء وأعرف التجويد)</option>
+                                    <option value="hafiz">حافظ للقرآن وأريد المراجعة</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="goals">ما هي أهدافك من تعلم القرآن؟</label>
+                                <textarea id="goals" rows="3" placeholder="أخبرنا عن أهدافك من تعلم القرآن..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn submit-btn">إنشاء حساب</button>
+                            
+                            <div class="form-footer">
+                                <a href="#" onclick="showAuthForm('login')">هل لديك حساب already? سجل الدخول</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- رسالة الترحيب -->
+        <section id="welcome">
+            <div class="auth-container">
+                <div class="welcome-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>مرحباً بك في أكاديمية الرحمن!</h2>
+                    <p>شكراً لتسجيلك في أكاديمية الرحمن لتعليم القرآن الكريم. نحن سعداء بانضمامك إلينا ونسعى لتوفير أفضل تجربة تعليمية لك.</p>
+                    
+                    <div class="user-info">
+                        <h4>معلومات حسابك</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">الاسم الكامل:</span>
+                                <span class="info-value" id="welcomeName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">البريد الإلكتروني:</span>
+                                <span class="info-value" id="welcomeEmail">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">رقم الهاتف:</span>
+                                <span class="info-value" id="welcomePhone">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">الدولة:</span>
+                                <span class="info-value" id="welcomeCountry">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">العمر:</span>
+                                <span class="info-value" id="welcomeAge">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">المستوى الحالي:</span>
+                                <span class="info-value" id="welcomeLevel">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>يمكنك الآن استعراض الباقات المتاحة والاشتراك في البرنامج المناسب لك.</p>
+                    <button class="btn" onclick="showSection('packages')">
+                        <i class="fas fa-book"></i> استعراض الباقات
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الباقات -->
+        <section id="packages">
+            <h2>الباقات التعليمية</h2>
+            
+                     
+            <!-- قسم الباقات المميزة -->
+            <div class="premium-section">
+                <div class="gulf-header">
+                    <h3><i class="fas fa-crown"></i> باقاتنا المميزة</h3>
+                    <p>باقات متنوعة تناسب جميع المستويات والأعمار</p>
+                   <p>تفاصيل الباقات: تحفيظ القران الكريم كاملآ</p>
+
+                </div>
+                
+                <div class="premium-programs">
+                    <!-- باقات نص ساعة -->
+                    <div class="premium-category">
+                        <h4><i class="fas fa-clock"></i> باقات نص ساعة</h4>
+                        <div class="premium-cards">
+                            <div class="card premium">
+                                <h3>نص ساعة - 8 حصص</h3>
+                                <ul>
+                                    <li>مدة الحصة: 30 دقيقة</li>
+                                    <li>عدد الحصص: 8 حصص</li>
+                                    <li>السعر: 800 جنيه</li>
+                                    <li>مناسبة للمبتدئين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="نص ساعة - 8 حصص" data-sessions="8" data-price="800" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="30">
+                                    اشترك الآن - 800 جنيه
+                                </button>
+                            </div>
+                            
+                            <div class="card premium">
+                                <h3>نص ساعة - 12 حصة</h3>
+                                <ul>
+                                    <li>مدة الحصة: 30 دقيقة</li>
+                                    <li>عدد الحصص: 12 حصة</li>
+                                    <li>السعر: 1200 جنيه</li>
+                                    <li>مناسبة للمتوسطين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="نص ساعة - 12 حصة" data-sessions="12" data-price="1200" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="30">
+                                    اشترك الآن - 1200 جنيه
+                                </button>
+                            </div>
+                            
+                            <div class="card premium">
+                                <h3>نص ساعة - 16 حصص</h3>
+                                <ul>
+                                    <li>مدة الحصة: 30 دقيقة</li>
+                                    <li>عدد الحصص: 16 حصة</li>
+                                    <li>السعر: 1600 جنيه</li>
+                                    <li>مناسبة للمتقدمين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="نص ساعة - 16 حصة" data-sessions="16" data-price="1600" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="30">
+                                    اشترك الآن - 1600 جنيه
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- باقات أربعين دقيقة -->
+                    <div class="premium-category">
+                        <h4><i class="fas fa-clock"></i> باقات أربعين دقيقة</h4>
+                        <div class="premium-cards">
+                            <div class="card premium">
+                                <h3>أربعين دقيقة - 8 حصص</h3>
+                                <ul>
+                                    <li>مدة الحصة: 40 دقيقة</li>
+                                    <li>عدد الحصص: 8 حصص</li>
+                                    <li>السعر: 960 جنيه</li>
+                                    <li>مناسبة للمبتدئين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="أربعين دقيقة - 8 حصص" data-sessions="8" data-price="960" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="40">
+                                    اشترك الآن - 960 جنيه
+                                </button>
+                            </div>
+                            
+                            <div class="card premium">
+                                <h3>أربعين دقيقة - 12 حصة</h3>
+                                <ul>
+                                    <li>مدة الحصة: 40 دقيقة</li>
+                                    <li>عدد الحصص: 12 حصة</li>
+                                    <li>السعر: 1440 جنيه</li>
+                                    <li>مناسبة للمتوسطين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="أربعين دقيقة - 12 حصة" data-sessions="12" data-price="1440" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="40">
+                                    اشترك الآن - 1440 جنيه
+                                </button>
+                            </div>
+                            
+                            <div class="card premium">
+                                <h3>أربعين دقيقة - 16 حصص</h3>
+                                <ul>
+                                    <li>مدة الحصة: 40 دقيقة</li>
+                                    <li>عدد الحصص: 16 حصة</li>
+                                    <li>السعر: 1920 جنيه</li>
+                                    <li>مناسبة للمتقدمين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="أربعين دقيقة - 16 حصة" data-sessions="16" data-price="1920" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="40">
+                                    اشترك الآن - 1920 جنيه
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- باقات ساعة كاملة -->
+                    <div class="premium-category">
+                        <h4><i class="fas fa-clock"></i> باقات ساعة كاملة</h4>
+                        <div class="premium-cards">
+                            <div class="card premium">
+                                <h3>ساعة كاملة - 8 حصص</h3>
+                                <ul>
+                                    <li>مدة الحصة: 60 دقيقة</li>
+                                    <li>عدد الحصص: 8 حصص</li>
+                                    <li>السعر: 1200 جنيه</li>
+                                    <li>مناسبة للمبتدئين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="ساعة كاملة - 8 حصص" data-sessions="8" data-price="500" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="60">
+                                    اشترك الآن - 1200 جنيه
+                                </button>
+                            </div>
+                            
+                            <div class="card premium">
+                                <h3>ساعة كاملة - 12 حصة</h3>
+                                <ul>
+                                    <li>مدة الحصة: 60 دقيقة</li>
+                                    <li>عدد الحصص: 12 حصة</li>
+                                    <li>السعر: 1800 جنيه</li>
+                                    <li>مناسبة للمتوسطين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="ساعة كاملة - 12 حصة" data-sessions="12" data-price="1800" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="60">
+                                    اشترك الآن - 1800 جنيه
+                                </button>
+                            </div>
+                            
+                            <div class="card premium">
+                                <h3>ساعة كاملة - 16 حصص</h3>
+                                <ul>
+                                    <li>مدة الحصة: 60 دقيقة</li>
+                                    <li>عدد الحصص: 16 حصة</li>
+                                    <li>السعر: 2400 جنيه</li>
+                                    <li>مناسبة للمتقدمين</li>
+                                    <li>مراجعة أسبوعية</li>
+                                </ul>
+                                <button class="btn premium package-btn" data-package="ساعة كاملة - 16 حصة" data-sessions="16" data-price="2400" data-currency="EGP" data-currency-name="جنيه مصري" data-duration="60">
+                                    اشترك الآن - 2400 جنيه
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم دول الخليج -->
+            <div class="gulf-section">
+                <div class="gulf-header">
+                    <h3><i class="fas fa-globe-asia"></i> باقات خاصة لدول الخليج</h3>
+                    <p>نفس الباقات المتوفرة في مصر ولكن بالعملات المحلية لدول الخليج العربي</p>
+                </div>
+                
+                <div class="currency-selector">
+                    <button class="currency-btn active" onclick="changeCurrency('SAR', 'ريال سعودي')">
+                        <i class="fas fa-coins"></i> السعودية (ريال)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('AED', 'درهم إماراتي')">
+                        <i class="fas fa-coins"></i> الإمارات (درهم)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('QAR', 'ريال قطري')">
+                        <i class="fas fa-coins"></i> قطر (ريال)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('KWD', 'دينار كويتي')">
+                        <i class="fas fa-coins"></i> الكويت (دینار)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('BHD', 'دينار بحريني')">
+                        <i class="fas fa-coins"></i> البحرين (دینار)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('OMR', 'ريال عماني')">
+                        <i class="fas fa-coins"></i> عمان (ریال)
+                    </button>
+                </div>
+                
+                <div class="gulf-programs">
+                    <div class="card gulf">
+                        <h3>برنامج الناشئين</h3>
+                        <div class="sessions-options">
+                            <div class="session-option" onclick="selectGulfSession(this, '8')">8 حصص</div>
+                            <div class="session-option" onclick="selectGulfSession(this, '12')">12 حصة</div>
+                            <div class="session-option" onclick="selectGulfSession(this, '16')">16 حصة</div>
+                        </div>
+                        <ul>
+                            <li id="gulf-young-1">100 ريال سعودي / 8 حصة</li>
+                            <li id="gulf-young-2">160 ريال سعودي / 12 حصة</li>
+                            <li id="gulf-young-3">240 ريال سعودي / 16 حصة</li>
+                        </ul>
+                        <button class="btn gulf package-btn" data-package="برنامج الناشئين" data-currency="SAR" data-currency-name="ريال سعودي" disabled>اختر عدد الحصص أولاً</button>
+                    </div>
+                    <div class="card gulf">
+                        <h3>برنامج الشباب</h3>
+                        <div class="sessions-options">
+                            <div class="session-option" onclick="selectGulfSession(this, '8')">8 حصص</div>
+                            <div class="session-option" onclick="selectGulfSession(this, '12')">12 حصة</div>
+                            <div class="session-option" onclick="selectGulfSession(this, '16')">16 حصة</div>
+                        </div>
+                        <ul>
+                            <li id="gulf-youth-1">100 ريال سعودي / 8 حصة</li>
+                            <li id="gulf-youth-2">160 ريال سعودي / 12 حصة</li>
+                            <li id="gulf-youth-3">240 ريال سعودي / 16 حصة</li>
+                        </ul>
+                        <button class="btn gulf package-btn" data-package="برنامج الشباب" data-currency="SAR" data-currency-name="ريال سعودي" disabled>اختر عدد الحصص أولاً</button>
+                    </div>
+                    <div class="card gulf">
+                        <h3>برنامج الكبار</h3>
+                        <div class="sessions-options">
+                            <div class="session-option" onclick="selectGulfSession(this, '8')">8 حصص</div>
+                            <div class="session-option" onclick="selectGulfSession(this, '12')">12 حصة</div>
+                            <div class="session-option" onclick="selectGulfSession(this, '16')">16 حصة</div>
+                        </div>
+                        <ul>
+                            <li id="gulf-adult-1">100 ريال سعودي / 8 حصة</li>
+                            <li id="gulf-adult-2">160 ريال سعودي / 12 حصة</li>
+                            <li id="gulf-adult-3">240 ريال سعودي / 16 حصة</li>
+                        </ul>
+                        <button class="btn gulf package-btn" data-package="برنامج الكبار" data-currency="SAR" data-currency-name="ريال سعودي" disabled>اختر عدد الحصص أولاً</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الدفع -->
+        <section id="payment">
+            <h2>طرق الدفع</h2>
+            <div class="payment-container">
+                <div class="pay-options">
+                    <div class="pay-card" onclick="selectPaymentMethod('الحساب البنكي')">
+                        <i class="fas fa-university" style="font-size: 50px; color: #166534; margin-bottom: 15px;"></i>
+                        <p>الحساب البنكي</p>
+                    </div>
+                    <div class="pay-card" onclick="selectPaymentMethod('فودافون كاش')">
+                        <i class="fas fa-mobile-alt" style="font-size: 50px; color: #e60000; margin-bottom: 15px;"></i>
+                        <p>فودافون كاش</p>
+                    </div>
+                    <div class="pay-card" onclick="selectPaymentMethod('اتصالات كاش')">
+                        <i class="fas fa-money-bill-wave" style="font-size: 50px; color: #6a1b9a; margin-bottom: 15px;"></i>
+                        <p>اتصالات كاش</p>
+                    </div>
+                    <div class="pay-card" onclick="selectPaymentMethod('أورنج كاش')">
+                        <i class="fas fa-wallet" style="font-size: 50px; color: #ff6600; margin-bottom: 15px;"></i>
+                        <p>أورنج كاش</p>
+                    </div>
+                </div>
+                
+                <!-- تفاصيل الدفع -->
+                <div id="paymentDetails" class="payment-details">
+                    <div class="payment-info">
+                        <h3>تفاصيل التحويل</h3>
+                        
+                        <div id="bankDetails">
+                            <div class="transfer-networks">
+                                <div class="network-badge instapay">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <span>InstaPay</span>
+                                </div>
+                                <div class="network-badge">
+                                    <i class="fas fa-money-transfer"></i>
+                                    <span>تحويل بنكي</span>
+                                </div>
+                            </div>
+                            
+                            <div class="account-details">
+                                <span class="label">اسم البنك:</span>
+                                <span class="value">البنك المشرق نيو</span>
+                                <button class="copy-btn" onclick="copyToClipboard('البنك المشرق نيو')">نسخ</button>
+                            </div>
+                            <div class="account-details">
+                                <span class="label">رقم الحساب:</span>
+                                <span class="value">059100138732</span>
+                                <button class="copy-btn" onclick="copyToClipboard('059100138732')">نسخ</button>
+                            </div>
+                            <div class="account-details">
+                                <span class="label">اسم صاحب الحساب:</span>
+                                <span class="value">أكاديمية الرحمن لتعليم القرآن</span>
+                                <button class="copy-btn" onclick="copyToClipboard('أكاديمية الرحمن لتعليم القرآن')">نسخ</button>
+                            </div>
+                            <div class="account-details">
+                                <span class="label">الرقم الدولي (IBAN):</span>
+                                <span class="value">EG120046010400000059100138732</span>
+                                <button class="copy-btn" onclick="copyToClipboard('EG120046010400000059100138732')">نسخ</button>
+                            </div>
+                        </div>
+                        
+                        <div id="vodafoneDetails" style="display: none;">
+                            <div class="transfer-networks">
+                                <div class="network-badge vodafone">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Vodafone Cash</span>
+                                </div>
+                            </div>
+                            
+                            <div class="account-details">
+                                <span class="label">رقم فودafون كاش:</span>
+                                <span class="value">01093584018</span>
+                                <button class="copy-btn" onclick="copyToClipboard('01093584018')">نسخ</button>
+                            </div>
+                        </div>
+                        
+                        <div id="etisalatDetails" style="display: none;">
+                            <div class="transfer-networks">
+                                <div class="network-badge etisalat">
+                                    <i class="fas fa-sim-card"></i>
+                                    <span>Etisalat Cash</span>
+                                </div>
+                            </div>
+                            
+                            <div class="account-details">
+                                <span class="label">رقم اتصالات كاش:</span>
+                                <span class="value">01142211937</span>
+                                <button class="copy-btn" onclick="copyToClipboard('01142211937')">نسخ</button>
+                            </div>
+                        </div>
+                        
+                        <div id="orangeDetails" style="display: none;">
+                            <div class="transfer-networks">
+                                <div class="network-badge orange">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>Orange Cash</span>
+                                </div>
+                            </div>
+                            
+                            <div class="account-details">
+                                <span class="label">رقم أورنج كاش:</span>
+                                <span class="value">جاري تحديث </span>
+                                <button class="copy-btn" onclick="copyToClipboard('جاري التحديث ')">نسخ</button>
+                            </div>
+                        </div>
+                        
+                        <div class="instructions">
+                            <h4>تعليمات التحويل:</h4>
+                            <ol>
+                                <li>قم بإجراء التحويل إلى الرقم أو الحساب المحدد أعلاه</li>
+                                <li>احتفظ بصورة من إيصال التحويل</li>
+                                <li>أدخل بيانات التحويل في النموذج أدناه لتأكيد الدفع</li>
+                                <li>سيتم تفعيل اشتراكك خلال 24 ساعة من تأكيد التحويل</li>
+                                <li>ستتلقى رسالة بتفاصيل الجدولة من الإدمن بعد التأكيد</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <!-- نموذج تأكيد الدفع -->
+                    <div class="confirmation-form">
+                        <h3>تأكيد عملية الدفع</h3>
+                        <form id="confirmationForm" onsubmit="handlePaymentConfirmation(event)">
+                            <input type="hidden" id="selectedPackage" value="">
+                            <input type="hidden" id="selectedPackageName" value="">
+                            <input type="hidden" id="selectedPackageSessions" value="">
+                            <input type="hidden" id="selectedPackagePrice" value="">
+                            <input type="hidden" id="selectedPackageCurrency" value="">
+                            <input type="hidden" id="selectedPackageCurrencyName" value="">
+                            <input type="hidden" id="selectedPackageDuration" value="">
+                            <input type="hidden" id="selectedMethod" value="">
+                            
+                            <div class="form-group">
+                                <label for="name">الاسم بالكامل</label>
+                                <input type="text" id="name" required placeholder="أدخل اسمك بالكامل">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone" required placeholder="أدخل رقم هاتفك">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferDate">تاريخ التحويل</label>
+                                <input type="date" id="transferDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferAmount">مبلغ التحويل</label>
+                                <input type="number" id="transferAmount" required placeholder="أدخل المبلغ المحول">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferNumber">رقم العملية (إن وجد)</label>
+                                <input type="text" id="transferNumber" placeholder="أدخل رقم المرجع أو العملية">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferProof">صورة إيصال التحويل (اختياري)</label>
+                                <input type="file" id="transferProof" accept="image/*">
+                            </div>
+                            
+                            <button type="submit" class="btn submit-btn">تأكيد الدفع</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- رسالة النجاح -->
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>تمت عملية الدفع بنجاح!</h3>
+                    <p>شكراً لك على ثقتك بأكاديمية الرحمن. سيتم التواصل معك خلال 24 ساعة لتأكيد التحويل وتفعيل اشتراكك.</p>
+                    <p>رقم المرجع: <strong id="referenceNumber"></strong></p>
+                    <p>ستتلقى رسالة بتفاصيل الجدولة الزمنية للحصص من الإدمن قريباً.</p>
+                    <button class="btn" onclick="showSubscriptionDetails()">عرض تفاصيل الاشتراك</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم تفاصيل الاشتراك -->
+        <section id="subscription">
+            <h2>تفاصيل اشتراكك</h2>
+            <div class="subscription-details" id="subscriptionDetails">
+                <div class="subscription-header">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>تم تفعيل اشتراكك بنجاح!</h3>
+                    <p>نتمنى لك رحلة تعليمية مفيدة مع أكاديمية الرحمن</p>
+                </div>
+                
+                <div class="subscription-info">
+                    <div class="info-card">
+                        <h4>معلومات الاشتراك</h4>
+                        <div class="info-item">
+                            <span class="info-label">اسم الباقة:</span>
+                            <span class="info-value" id="subPackageName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">عدد الحصص:</span>
+                            <span class="info-value" id="subSessions">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">مدة الحصة:</span>
+                            <span class="info-value" id="subDuration">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">سعر الباقة:</span>
+                            <span class="info-value" id="subPrice">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">العملة:</span>
+                            <span class="info-value" id="subCurrency">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label>تاريخ البدء:</span>
+                            <span class="info-value" id="subStartDate">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label>تاريخ الانتهاء:</span>
+                            <span class="info-value" id="subEndDate">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>معلومات الطالب</h4>
+                        <div class="info-item">
+                            <span class="info-label">الاسم:</span>
+                            <span class="info-value" id="subStudentName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">رقم الهاتف:</span>
+                            <span class="info-value" id="subStudentPhone">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">طريقة الدفع:</span>
+                            <span class="info-value" id="subPaymentMethod">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">رقم المرجع:</span>
+                            <span class="info-value" id="subReference">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="classes-schedule">
+                    <h4>جدول الحصص</h4>
+                    <div id="classesList">
+                        <div class="class-item">
+                            <div class="class-date">جاري جدولة الحصص من قبل الإدمن</div>
+                            <div class="class-status status-pending">قيد الانتظار</div>
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin-top: 1rem; color: #666;">
+                        <i class="fas fa-info-circle"></i> سيتم تحديد مواعيد الحصص من قبل الإدمن وسيتم إعلامك بها قريباً
+                    </p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn" onclick="showSection('packages')">
+                        <i class="fas fa-book"></i> استعراض الباقات الأخرى
+                    </button>
+                    <button class="btn" onclick="window.print()">
+                        <i class="fas fa-print"></i> طباعة التفاصيل
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم حساب الطالب -->
+        <section id="student">
+            <h2><i class="fas fa-user-graduate"></i> حسابي</h2>
+            
+            <div class="student-dashboard">
+                <h3>لوحة تحكم الطالب</h3>
+                <p>مرحباً بك في لوحة التحكم الخاصة بك. هنا يمكنك متابعة تقدمك في الحصص ومراجعة جدول الحصص.</p>
+                
+                <div class="progress-section">
+                    <div class="progress-card">
+                        <h3>الحصص المكتملة</h3>
+                        <div class="progress-value" id="completedClasses">0</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="completedProgress" style="width: 0%"></div>
+                        </div>
+                        <p>من إجمالي <span id="totalClasses">0</span> حصة</p>
+                    </div>
+                    
+                    <div class="progress-card">
+                        <h3>الحصص القادمة</h3>
+                        <div class="progress-value" id="upcomingClasses">0</div>
+                        <p>حصص مقبلة في الأيام القادمة</p>
+                    </div>
+                    
+                    <div class="progress-card">
+                        <h3>نسبة الإنجاز</h3>
+                        <div class="progress-value" id="progressPercentage">0%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="percentageProgress" style="width: 0%"></div>
+                        </div>
+                        <p>من إجمالي الباقة</p>
+                    </div>
+                </div>
+                
+                <div class="classes-container">
+                    <h3>الحصص الخاصة بي</h3>
+                    <div id="studentClassesList">
+                        <div class="class-card pending">
+                            <div class="class-header">
+                                <div class="class-title">جاري جدولة الحصص</div>
+                                <div class="class-status status-pending">قيد الانتظار</div>
+                            </div>
+                            <div class="class-details">
+                                <div class="class-detail">
+                                    <span class="detail-label">التاريخ والوقت</span>
+                                    <span class="detail-value">سيتم تحديده قريباً</span>
+                                </div>
+                                <div class="class-detail">
+                                    <span class="detail-label">المدة</span>
+                                    <span class="detail-value">-</span>
+                                </div>
+                                <div class="class-detail">
+                                    <span class="detail-label">المعلم</span>
+                                    <span class="detail-value">سيتم تعيينه</span>
+                                </div>
+                            </div>
+                            <p style="text-align: center; margin-top: 1rem; color: #666;">
+                                <i class="fas fa-info-circle"></i> سيتم إعلامك بجدول الحصص عند اكتمال الجدولة
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم تسجيل دخول الإدمن -->
+        <section id="adminLogin">
+            <h2><i class="fas fa-lock"></i> دخول الإدمن</h2>
+            
+            <div class="admin-login">
+                <i class="fas fa-user-shield"></i>
+                <h3>تسجيل الدخول إلى لوحة التحكم</h3>
+                
+                <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                    <div class="form-group">
+                        <label for="adminUsername">اسم المستخدم</label>
+                        <input type="text" id="adminUsername" required placeholder="أدخل اسم المستخدم">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminPassword">كلمة المرور</label>
+                        <input type="password" id="adminPassword" required placeholder="أدخل كلمة المرور">
+                    </div>
+                    
+                    <button type="submit" class="btn admin submit-btn">دخول إلى لوحة التحكم</button>
+                </form>
+            </div>
+        </section>
+
+       <!-- قسم لوحة تحكم الإدمن -->
+<section id="admin">
+    <h2><i class="fas fa-cog"></i> لوحة تحكم الإدمن</h2>
+    
+    <div class="admin-panel">
+        <h3><i class="fas fa-tasks"></i> إدارة الطلبات والاشتراكات</h3>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterRequests('all')">جميع الطلبات</button>
+            <button class="filter-btn" onclick="filterRequests('pending')">قيد الانتظار</button>
+            <button class="filter-btn" onclick="filterRequests('approved')">مقبولة</button>
+            <button class="filter-btn" onclick="filterRequests('rejected')">مرفوضة</button>
+        </div>
+        
+        <div id="requestsContainer" class="requests-grid">
+            <div class="no-requests">
+                <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                <p>لا توجد طلبات اشتراك حتى الآن</p>
+            </div>
+        </div>
+        
+        <div class="admin-controls">
+            <div class="admin-card">
+                <h4><i class="fas fa-users"></i> إدارة الطلاب</h4>
+                <div class="admin-form">
+                    <select id="studentSelect">
+                        <option value="">اختر الطالب</option>
+                    </select>
+                    <button class="btn admin" onclick="loadStudentSubscriptions()">عرض اشتراكات الطالب</button>
+                </div>
+            </div>
+            
+            <div class="admin-card">
+                <h4><i class="fas fa-calendar-plus"></i> جدولة الحصص</h4>
+                <div class="admin-form">
+                    <input type="datetime-local" id="classDateTime">
+                    <select id="classDuration">
+                        <option value="30">30 دقيقة</option>
+                        <option value="40">40 دقيقة</option>
+                        <option value="60">60 دقيقة</option>
+                    </select>
+                    <button class="btn admin" onclick="scheduleClass()">إضافة حصة</button>
+                </div>
+            </div>
+            
+<div class="admin-card">
+    <h4><i class="fas fa-tools"></i> صيانة النظام</h4>
+    <div class="admin-form">
+        <button class="btn admin" onclick="validateAndFixData()">
+            <i class="fas fa-wrench"></i> إصلاح البيانات التالفة
+        </button>
+        <button class="btn admin" onclick="resetCorruptedData()">
+            <i class="fas fa-trash"></i> إعادة تعيين البيانات
+        </button>
+        <button class="btn admin" onclick="debugSubscriptions()">
+            <i class="fas fa-bug"></i> تصحيح الأخطاء
+        </button>
+        <button class="btn admin" onclick="loadAdminData()">
+            <i class="fas fa-sync-alt"></i> تحديث البيانات
+        </button>
+    </div>
+<div class="classes-schedule">
+    <h4>الحصص المجدولة</h4>
+    <div id="adminClassesList">
+        <div class="class-item">
+            <div class="class-date">لا توجد حصص مجدولة بعد</div>
+            <div class="class-status status-pending">قيد الانتظار</div>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 1rem; color: #666;">
+        <i class="fas fa-info-circle"></i> يمكنك جدولة الحصص للطلاب من خلال النموذج أعلاه
+    </p>
+</div>
+    </div>
+</section>
+
+        <!-- قسم النبذة -->
+        <section id="about">
+            <h2>عن الأكاديمية</h2>
+            <div class="about">
+                <p>
+                    أكاديمية الرحمن لتعليم القرآن الكريم وعلومه هي منصة تعليمية متميزة تهدف إلى ربط المسلمين بكتاب الله العظيم،
+                    وتحفيظهم آياته بالتجويد الصحيح. نؤمن أن القرآن حياة، فهو هدى ونور وسكينة للمؤمنين.
+                </p>
+                <p>
+                    تحت إشراف الشيخ <strong>أحمد إيهاب السقا</strong>، نقدم برامج للناشئين والشباب والكبار،
+                    حيث نركز على الجمع بين الحفظ والفهم، مع المتابعة المستمرة والتحفيز.
+                </p>
+                <p>
+                    رؤيتنا أن نربي جيلاً يعيش بالقرآن خُلقًا وسلوكًا، ويكون منارة خير في المجتمع.
+                </p>
+            </div>
+        </section>
+
+        <!-- قسم التواصل -->
+        <section id="contact">
+            <h2>تواصل معنا</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>هاتف</h3>
+                    <p>+201093584018</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>بريد إلكتروني</h3>
+                    <p>ahmedmaher4200266@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>عنوان</h3>
+                    <p>البحيرة _ مركز أبوالمطامير _قرية الـ19 الحوم ، مصر</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-icons">
+        </div>
+        <p>تطوير وتصميم: المهندس أحمد ماهر عبد الهادي</p>
+        <p>جميع الحقوق محفوظة © 2025</p>
+    </footer>
+
+</body>
+<!-- في نهاية الملف قبل </body> -->
+<script src="api.js"></script>
+<script src="app.js"></script>
+
+<script>
+// التحقق النهائي من التحميل
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("✅ تم تحميل جميع الملفات");
+    
+    // التحقق من الدوال الأساسية بعد فترة
+    setTimeout(() => {
+        const requiredFunctions = ['updateSubscriptionStatus', 'getAllSubscriptions', 'showSection', 
+                                  'validateAndFixData', 'resetCorruptedData', 'getStatusText'];
+        const missingFunctions = requiredFunctions.filter(func => typeof window[func] !== 'function');
+        
+        if (missingFunctions.length === 0) {
+            console.log("✅ جميع الدوال جاهزة للعمل");
+        } else {
+            console.error("❌ الدوال المفقودة:", missingFunctions);
+        }
+    }, 1000);
+});
+</script>
